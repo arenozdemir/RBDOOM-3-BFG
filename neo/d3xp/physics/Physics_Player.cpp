@@ -63,6 +63,7 @@ const int PMF_JUMP_HELD			= 16;		// set when jump button is held down
 const int PMF_TIME_LAND			= 32;		// movementTime is time before rejump
 const int PMF_TIME_KNOCKBACK	= 64;		// movementTime is an air-accelerate only time
 const int PMF_TIME_WATERJUMP	= 128;		// movementTime is waterjump
+const int PMF_DOUBLE_JUMPED = 256;
 const int PMF_ALL_TIMES			= ( PMF_TIME_WATERJUMP | PMF_TIME_LAND | PMF_TIME_KNOCKBACK );
 
 int c_pmove = 0;
@@ -679,6 +680,13 @@ void idPhysics_Player::AirMove()
 	float		wishspeed;
 	float		scale;
 
+	if ((command.buttons & BUTTON_JUMP) && !(current.movementFlags & PMF_JUMP_HELD) && !(current.movementFlags & PMF_DOUBLE_JUMPED)) {
+		current.movementFlags |= PMF_JUMP_HELD | PMF_DOUBLE_JUMPED;
+
+		AddJump();
+	}
+
+
 	idPhysics_Player::Friction();
 
 	scale = idPhysics_Player::CmdScale( command );
@@ -723,6 +731,8 @@ void idPhysics_Player::WalkMove()
 	float		accelerate;
 	idVec3		oldVelocity, vel;
 	float		oldVel, newVel;
+
+	current.movementFlags &= ~PMF_DOUBLE_JUMPED;
 
 	if( waterLevel > WATERLEVEL_WAIST && ( viewForward * groundTrace.c.normal ) > 0.0f )
 	{
@@ -1337,8 +1347,6 @@ idPhysics_Player::CheckJump
 */
 bool idPhysics_Player::CheckJump()
 {
-	idVec3 addVelocity;
-
 	if( ( command.buttons & BUTTON_JUMP ) == 0 )
 	{
 		// not holding jump
@@ -1361,9 +1369,7 @@ bool idPhysics_Player::CheckJump()
 	walking = false;
 	current.movementFlags |= PMF_JUMP_HELD | PMF_JUMPED;
 
-	addVelocity = 2.0f * maxJumpHeight * -gravityVector;
-	addVelocity *= idMath::Sqrt( addVelocity.Normalize() );
-	current.velocity += addVelocity;
+	AddJump();
 
 	return true;
 }
@@ -1610,6 +1616,13 @@ void idPhysics_Player::MovePlayer( int msec )
 	// move the player velocity back into the world frame
 	current.velocity += current.pushVelocity;
 	current.pushVelocity.Zero();
+}
+
+void idPhysics_Player::AddJump()
+{
+	idVec3 addVelocity = 2.0f * maxJumpHeight * -gravityVector;
+	addVelocity *= idMath::Sqrt(addVelocity.Normalize());
+	current.velocity += addVelocity;
 }
 
 /*

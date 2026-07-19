@@ -221,6 +221,7 @@ private:
 	void					SetWaterLevel();
 	void					DropTimers();
 	void					MovePlayer( int msec );
+	void					AddJump();
 };
 
 #endif /* !__PHYSICS_PLAYER_H__ */
