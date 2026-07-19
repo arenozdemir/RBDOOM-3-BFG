@@ -159,6 +159,7 @@ extern idCVar	rb_showVelocity;
 extern idCVar	rb_showActive;
 
 extern idCVar	pm_jumpheight;
+extern idCVar pm_doubleJumpEnable;
 extern idCVar	pm_stepsize;
 extern idCVar	pm_crouchspeed;
 extern idCVar	pm_walkspeed;

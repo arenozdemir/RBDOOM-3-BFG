@@ -680,7 +680,7 @@ void idPhysics_Player::AirMove()
 	float		wishspeed;
 	float		scale;
 
-	if ((command.buttons & BUTTON_JUMP) && !(current.movementFlags & PMF_JUMP_HELD) && !(current.movementFlags & PMF_DOUBLE_JUMPED)) {
+	if ((command.buttons & BUTTON_JUMP) && !(current.movementFlags & PMF_JUMP_HELD) && !(current.movementFlags & PMF_DOUBLE_JUMPED) && pm_doubleJumpEnable.GetBool()) {
 		current.movementFlags |= PMF_JUMP_HELD | PMF_DOUBLE_JUMPED;
 
 		AddJump();
@@ -1347,6 +1347,8 @@ idPhysics_Player::CheckJump
 */
 bool idPhysics_Player::CheckJump()
 {
+
+
 	if( ( command.buttons & BUTTON_JUMP ) == 0 )
 	{
 		// not holding jump
