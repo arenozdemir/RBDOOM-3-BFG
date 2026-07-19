@@ -154,6 +154,7 @@ public:	// common physics interface
 		current = next;
 		previous = current;
 	}
+	void					Dash();
 
 private:
 	// player physics state

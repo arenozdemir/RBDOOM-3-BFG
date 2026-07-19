@@ -7792,6 +7792,9 @@ void idPlayer::PerformImpulse( int impulse )
 			}
 			break;
 		}
+		case IMPULSE_17:
+			physicsObj.Dash();
+			break;
 		case IMPULSE_19:
 		{
 			// when we're not in single player, IMPULSE_19 is used for showScores

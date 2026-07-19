@@ -1627,6 +1627,21 @@ void idPhysics_Player::AddJump()
 	current.velocity += addVelocity;
 }
 
+void idPhysics_Player::Dash()
+{
+	USHORT _dashForce = 2000;
+	idVec3 _dashDirection = viewForward * command.forwardmove + viewRight * command.rightmove;
+	if (_dashDirection.LengthSqr() <= 0)
+	{
+		return;
+	}
+	_dashDirection.Normalize();
+	idVec3 _finalizedDash = _dashDirection * _dashForce;
+	current.velocity += _finalizedDash;
+	console->Print(current.velocity.ToString());
+	console->Print("dash");
+}
+
 /*
 ================
 idPhysics_Player::GetWaterLevel
