@@ -274,6 +274,7 @@ extern idCVar	net_clientSelfSmoothing;
 
 // RB: new game mode vars
 extern idCVar ng_classicFlashlight;
+extern idCVar pm_dashCoolDown;
 // RB end
 
 #endif /* !__SYS_CVAR_H__ */

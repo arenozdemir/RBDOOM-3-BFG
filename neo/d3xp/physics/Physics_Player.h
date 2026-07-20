@@ -170,6 +170,7 @@ private:
 	float					crouchSpeed;
 	float					maxStepHeight;
 	float					maxJumpHeight;
+	int						_lastDashTime{0};
 	int						debugLevel;				// if set, diagnostic output will be printed
 
 	// player input

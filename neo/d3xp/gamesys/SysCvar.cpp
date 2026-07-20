@@ -327,4 +327,5 @@ idCVar g_xp_bind_run_once(          "g_xp_bind_run_once",		"0",			CVAR_GAME | CV
 
 // RB: new game mode vars
 idCVar ng_classicFlashlight(		"ng_classicFlashlight",		"0",			CVAR_GAME | CVAR_BOOL | CVAR_ARCHIVE | CVAR_NEW, "Classic flash light weapon" );
+idCVar pm_dashCoolDown				("pm_dashCoolDown",			"5000",			CVAR_GAME | CVAR_INTEGER | CVAR_ARCHIVE, "dash cool down time");
 // RB end

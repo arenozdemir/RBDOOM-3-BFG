@@ -1629,6 +1629,10 @@ void idPhysics_Player::AddJump()
 
 void idPhysics_Player::Dash()
 {
+	console->Print(va("time: %d, lastDash: %d, diff: %d, cooldown: %d\n",
+		gameLocal.time, _lastDashTime, gameLocal.time - _lastDashTime, pm_dashCoolDown.GetInteger()));
+
+	if (GetTime() - _lastDashTime < pm_dashCoolDown.GetInteger()) return;
 	USHORT _dashForce = 2000;
 	idVec3 _dashDirection = viewForward * command.forwardmove + viewRight * command.rightmove;
 	if (_dashDirection.LengthSqr() <= 0)
@@ -1638,8 +1642,7 @@ void idPhysics_Player::Dash()
 	_dashDirection.Normalize();
 	idVec3 _finalizedDash = _dashDirection * _dashForce;
 	current.velocity += _finalizedDash;
-	console->Print(current.velocity.ToString());
-	console->Print("dash");
+	_lastDashTime = GetTime();
 }
 
 /*
